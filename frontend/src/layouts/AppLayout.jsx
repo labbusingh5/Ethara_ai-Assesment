@@ -1,0 +1,3 @@
+import { Link, Outlet } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+export default function AppLayout(){const {user,logout}=useAuth();return <div className='min-h-screen flex'><aside className='w-64 bg-slate-900 text-white p-4 space-y-2'><h1 className='font-bold'>Task Manager</h1><Link to='/' className='block'>Dashboard</Link><Link to='/projects' className='block'>Projects</Link><Link to='/tasks' className='block'>Tasks</Link><div className='text-xs mt-4'>{user?.name} ({user?.role})</div><button onClick={logout} className='text-red-300'>Logout</button></aside><main className='flex-1 p-4'><Outlet/></main></div>}
